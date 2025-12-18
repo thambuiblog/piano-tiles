@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description"
+        content="Play Piano Tiles - Tap the black tiles to play music! A fun and addictive rhythm game. Free to play online.">
+    <meta name="keywords" content="piano tiles, rhythm game, music game, free game, browser game, html5 game">
+    <meta name="author" content="Tham Blog">
+    <meta name="theme-color" content="#0a0a0f">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Piano Tiles - Free Rhythm Game">
+    <meta property="og:description" content="Tap the black tiles to play music! A fun and addictive rhythm game.">
+    <meta property="og:type" content="website">
+
+    <title>Piano Tiles | Free Rhythm Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-wrapper">
+        <!-- Background Effects -->
+        <div class="bg-gradient"></div>
+        <div class="music-notes">
+            <span class="note">♪</span>
+            <span class="note">♫</span>
+            <span class="note">♪</span>
+            <span class="note">♫</span>
+            <span class="note">♪</span>
+        </div>
+
+        <!-- Main Container -->
+        <div class="container">
+            <!-- Start Screen -->
+            <div class="screen start-screen" id="start-screen">
+                <div class="logo">
+                    <div class="piano-icon">
+                        <div class="key white"></div>
+                        <div class="key black"></div>
+                        <div class="key white"></div>
+                        <div class="key black"></div>
+                        <div class="key white"></div>
+                    </div>
+                </div>
+                <h1 class="game-title">Piano Tiles</h1>
+                <p class="game-subtitle">Tap the black tiles, avoid the white ones!</p>
+
+                <div class="mode-select">
+                    <h3>Select Mode</h3>
+                    <div class="modes">
+                        <button class="mode-btn" data-mode="classic">
+                            <span class="mode-icon">🎵</span>
+                            <span class="mode-name">Classic</span>
+                            <span class="mode-desc">50 Tiles</span>
+                        </button>
+                        <button class="mode-btn" data-mode="arcade">
+                            <span class="mode-icon">⚡</span>
+                            <span class="mode-name">Arcade</span>
+                            <span class="mode-desc">30 Seconds</span>
+                        </button>
+                        <button class="mode-btn" data-mode="endless">
+                            <span class="mode-icon">∞</span>
+                            <span class="mode-name">Endless</span>
+                            <span class="mode-desc">No Limit</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="high-scores">
+                    <div class="high-score-item">
+                        <span class="label">Classic Best</span>
+                        <span class="value" id="classic-best">0</span>
+                    </div>
+                    <div class="high-score-item">
+                        <span class="label">Arcade Best</span>
+                        <span class="value" id="arcade-best">0</span>
+                    </div>
+                    <div class="high-score-item">
+                        <span class="label">Endless Best</span>
+                        <span class="value" id="endless-best">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div class="screen game-screen hidden" id="game-screen">
+                <!-- Game Header -->
+                <div class="game-header">
+                    <div class="stat">
+                        <span class="stat-label" id="stat-label">Score</span>
+                        <span class="stat-value" id="stat-value">0</span>
+                    </div>
+                    <div class="stat timer-stat hidden" id="timer-stat">
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="timer-value">30</span>
+                    </div>
+                    <button class="pause-btn" id="pause-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="6" y="4" width="4" height="16" rx="1" />
+                            <rect x="14" y="4" width="4" height="16" rx="1" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Game Board -->
+                <div class="game-board" id="game-board">
+                    <div class="lanes">
+                        <div class="lane" data-lane="0"></div>
+                        <div class="lane" data-lane="1"></div>
+                        <div class="lane" data-lane="2"></div>
+                        <div class="lane" data-lane="3"></div>
+                    </div>
+                    <div class="tiles-container" id="tiles-container"></div>
+                    <div class="hit-line"></div>
+                </div>
+
+                <!-- Combo Display -->
+                <div class="combo-display hidden" id="combo-display">
+                    <span class="combo-text">COMBO</span>
+                    <span class="combo-value" id="combo-value">0</span>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div class="screen gameover-screen hidden" id="gameover-screen">
+                <div class="gameover-content">
+                    <h2 class="gameover-title">Game Over</h2>
+                    <div class="gameover-stats">
+                        <div class="stat-row">
+                            <span class="stat-name">Score</span>
+                            <span class="stat-num" id="final-score">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-name">Best</span>
+                            <span class="stat-num" id="final-best">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-name">Max Combo</span>
+                            <span class="stat-num" id="final-combo">0</span>
+                        </div>
+                    </div>
+                    <div class="new-record hidden" id="new-record">
+                        🎉 New Record!
+                    </div>
+                    <div class="gameover-buttons">
+                        <button class="btn btn-primary" id="retry-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                            </svg>
+                            Play Again
+                        </button>
+                        <button class="btn btn-secondary" id="menu-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M3 12h18M3 6h18M3 18h18" />
+                            </svg>
+                            Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pause Overlay -->
+            <div class="pause-overlay hidden" id="pause-overlay">
+                <div class="pause-content">
+                    <h2>Paused</h2>
+                    <button class="btn btn-primary" id="resume-btn">Resume</button>
+                    <button class="btn btn-secondary" id="quit-btn">Quit</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ by <a href="https://thamblog.com" target="_blank">Tham Blog</a></p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
